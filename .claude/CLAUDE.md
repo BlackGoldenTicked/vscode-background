@@ -71,6 +71,31 @@ VS Code 1.123.0+ 对 `vscode-file://` 协议的 JS 资源启用了内存缓存�
 
 HTML 文件的实际路径通过 `TOUCH_FILE_PATH`（一个版本号命名的 touch 文件，即 `vscb.${VERSION}.touch`，在扩展根目录）记录——文件**内容**存储 workbench.html 路径，文件**是否存在**用于判断是否首次加载。卸载时 `patchTargets.ts` 中依赖 vscode API 的逻辑不可用，因此通过此文件获取路径。
 
+### 配置面板（Webview）
+
+`src/ui/` 是可视化配置界面，命令 `extension.background.config`（`Background: 打开配置面板`）会在编辑器标签页打开一个 webview。
+
+- `src/ui/schema.ts`：**唯一**的配置结构定义。声明每个区域的每个字段（类型、默认值、标签、候选值），UI 渲染、配置归一化（`normalizeSection`/`normalizeConfig`）、写回 settings.json（`toRawSection`）三处共用它。新增配置项时只改这里。
+- `src/ui/strings.ts`：webview 文案表（英文原文），通过 `l10n.t()` 翻译。
+- `src/ui/ConfigPanel.ts`：面板主体。负责生成 webview HTML（CSP + nonce）、收发消息、生成缩略图、把配置写回 `background.*`。
+- `media/config.css` / `media/config.js`：webview 静态资源（不走 esbuild 打包，直接以文件形式引用，`EXT_ROOT/media`）。
+
+要点：
+
+- webview 前端把样式对象保存为「行数组」（`{key, value}`）以便编辑，提交前由 `serializeConfig()` 还原成对象；扩展端再过一次 `normalizeConfig()`。
+- 写回时，某个区域若与默认值相同则写入 `undefined`（移除配置项），避免 settings.json 里堆一大坨默认配置。
+- 本地图片缩略图由扩展端读文件转 base64 data url 传给 webview（不依赖 `localResourceRoots`）；远程图片直接用原地址。
+- 「保存并应用」= 写配置 → `applyPatch()` → 重载窗口；若 `enabled` 为 `false` 则改为 `uninstall()` 移除补丁。
+- 面板自己写入配置也会触发 `onDidChangeConfiguration`，用 `saving` 标记 + `lastSaved` 快照比对来区分「自己改的」和「外部改的」。
+
+### 预设方案
+
+- `src/ui/presets.ts`：预设的数据结构与归一化。预设存放在 `background.presets`（`package.json` 里已声明 schema），每项是 `{ id, name, config }`，`config` 是一份完整的配置快照。
+- 预设**始终写在用户设置**（`ConfigurationTarget.Global`），与工作区无关；读取时用 `cfg.inspect('presets').globalValue`，避免被工作区级同名配置覆盖。
+- 面板顶部「预设」栏：下拉选择即切换（写配置 → `applyPatch()` → 重载窗口），另有「另存为新预设 / 重命名 / 删除」，输入框用 `showInputBox`、删除用模态 `showWarningMessage` 确认。
+- 表单有未保存修改时，切换前会弹模态确认，避免静默丢弃。
+- 预设列表为空时写入 `undefined`（移除配置项），settings.json 不会留空数组。
+
 ### 国际化
 
 `l10n/` 目录使用 VS Code 的 `vscode.l10n.t()` API。`package.nls*.json` 用于 `package.json` 中的 `%key%` 占位。

@@ -45,6 +45,17 @@ Each section has independent configuration, see [README.md](https://github.com/s
 }
 ```
 
+## Visual configuration
+
+Don't want to write `settings.json` by hand? Run `Background: Open the configuration panel` to edit every parameter in a graphical interface:
+
+- Tabs for the Editor / Fullscreen / Sidebar / Auxiliary Bar / Panel sections
+- Thumbnails for local images, local files, folders, `https` URLs and data URLs are supported
+- Custom CSS per image, plus a shared style for the whole section
+- Visual controls for opacity, background size, background position, carousel interval and random order
+- Save to user or workspace settings, then apply and reload in one click
+- The "Presets" bar stores the current configuration as named presets and switches between them in one click
+
 ## Quick Command
 
 Click the 「Background」 button on the right-bottom of statusbar, all commands of `background` will appear:

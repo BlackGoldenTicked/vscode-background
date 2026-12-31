@@ -51,6 +51,27 @@ User defined requirements can be met by changing the configuration(`settings.jso
 
 [what's `settings.json`](https://code.visualstudio.com/docs/getstarted/settings#_settingsjson) | [where?](https://github.com/shalldie/vscode-background/issues/274)
 
+## Configuration Panel
+
+Don't want to write `settings.json` by hand? Run `Background: Open the configuration panel` from the command palette (or pick it from the "Background" button in the status bar) to edit every parameter in a graphical interface:
+
+- Tabs for the Editor / Fullscreen / Sidebar / Auxiliary Bar / Panel sections
+- Images can be local files, local folders, `https` URLs or data URLs, with thumbnails for local ones
+- Custom CSS per image, plus a shared style for the whole section
+- Visual controls for opacity, background size, background position, carousel interval and random order
+- Save to user settings or workspace settings
+- "Save and Apply" writes the configuration, regenerates the patch and reloads the window
+
+### Presets
+
+The "Presets" bar at the top of the configuration panel stores the current configuration as named presets and switches between them in one click:
+
+- **Save as New Preset**: store what is currently in the form as a new, custom-named preset
+- **Rename / Delete Preset**: act on the selected preset
+- **Pick a preset to switch**: selecting one writes the configuration, regenerates the patch and reloads the window
+- Presets live in user settings (`background.presets`) and travel with Settings Sync
+- You are asked to confirm when the form has unsaved changes
+
 ## Config
 
 <img width="760" src="./images/containers.webp">
@@ -60,6 +81,7 @@ User defined requirements can be met by changing the configuration(`settings.jso
 | Name                 |   Type    | Default | Description                             |
 | :------------------- | :-------: | :-----: | :-------------------------------------- |
 | `background.enabled` | `Boolean` | `true`  | Whether to enable background extension. |
+| `background.presets` | `Array`  | `[]`    | Saved presets.                           |
 
 ### Editor Section Config
 
@@ -166,7 +188,7 @@ example:
 
 ## Quick Command
 
-Click the 「Background」 button on the right-bottom of statusbar, all commands of `background` will appear:
+Click the 「Background」 button on the right-bottom of statusbar, all commands of `background` will appear, including 「Open the configuration panel」 to edit every parameter visually:
 
 <img width="660" src="./images/commands.webp">
 

@@ -1,10 +1,13 @@
 {
+    "extension.background.command.config.title": "Open the configuration panel.",
     "extension.background.command.info.title": "Welcome to background.",
     "extension.background.command.install.title": "Enable and apply the background.",
     "extension.background.command.disable.title": "Disable the background.",
     "extension.background.command.uninstall.title": "Uninstall the extension.",
 
     "extension.background.enabled.description": "Whether to enable background extension.",
+
+    "extension.background.presets.description": "Saved presets. Each preset stores a full snapshot of the background configuration.",
 
     "extension.background.editor.description": "Editor section config.",
     "extension.background.editor.useFront": "Place the image above or below the code.",

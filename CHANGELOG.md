@@ -1,3 +1,14 @@
+## Unreleased
+
+- feat: add a configuration panel (webview) to edit every `background.*` parameter visually
+- feat: rebuild the configuration panel UI — quick settings tiles with opacity sliders, drag-to-reorder image list, lazy per-image thumbnails, inline validation, keyboard shortcuts and a floating unsaved-changes bar
+- feat: announce the configuration panel once per version so the entry is easy to find
+- fix: only append the injected script hash to `script-src` when the CSP already contains a hash/nonce — appending it unconditionally disabled `'unsafe-inline'` and prevented the workbench from loading in Trae CN IDE (which relies on `'unsafe-inline'` together with `require-trusted-types-for 'script'`)
+- fix: never touch the CSP of an unpatched `workbench.html` when cleaning patches
+- feat: support named presets (`background.presets`) with one-click switching
+- fix: add the inline script hash to CSP so the patch still runs in forks whose `script-src` contains a hash/nonce (e.g. Qoder CN IDE)
+- chore: relax `engines.vscode` to `^1.73.0` (the real API floor is `vscode.l10n`, introduced in 1.73)
+
 ## v3.3.0 (2026/11/26)
 
 - feat: warn on unsupported properties in section settings by @shalldie

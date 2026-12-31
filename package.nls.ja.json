@@ -1,10 +1,13 @@
 {
+    "extension.background.command.config.title": "設定パネルを開く",
     "extension.background.command.info.title": "backgroundへようこそ。",
     "extension.background.command.install.title": "有効にして適用「Background」 を有効にして適用",
     "extension.background.command.disable.title": "「Background」を無効にする。",
     "extension.background.command.uninstall.title": "拡張機能をアンインストール",
 
     "extension.background.enabled.description": "拡張機能の有効化を制御します",
+
+    "extension.background.presets.description": "保存されたプリセット。各プリセットは背景設定の完全なスナップショットを保持します。",
 
     "extension.background.editor.description": "エディタ部分の設定",
     "extension.background.editor.useFront": "画像を最前面に表示するかどうかを制御します。",

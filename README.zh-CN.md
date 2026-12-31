@@ -49,6 +49,27 @@
 
 [`settings.json` 是什么](https://code.visualstudio.com/docs/getstarted/settings#_settingsjson) | [怎么打开](https://github.com/shalldie/vscode-background/issues/274)
 
+## 配置面板
+
+不想手写 `settings.json`？在命令面板里运行 `Background: 打开配置面板`（或点击状态栏「Background」按钮后选择），可以在图形界面里配置每一个参数：
+
+- 编辑器 / 全屏 / 侧边栏 / 辅助栏 / 面板 五个区域分页管理
+- 图片支持本地文件、本地文件夹、`https` 链接和 `data` URL，本地图片带缩略图预览
+- 每张图片可以单独设置 CSS 样式，也可以给整个区域设置共用样式
+- 透明度、背景尺寸、背景位置、轮播间隔、随机顺序等参数可视化调整
+- 可选择写入「用户设置」或「工作区设置」
+- 「保存并应用」会自动写入配置、重新生成补丁并重载窗口
+
+### 预设方案
+
+配置面板顶部有一条「预设」栏，可以把当前配置存成多套命名方案，随时一键切换：
+
+- **另存为新预设**：把表单里的当前配置存成一个新方案，名字自定义
+- **重命名 / 删除**：针对选中的方案操作
+- **下拉选择即切换**：选中方案后自动写入配置、重新生成补丁并重载窗口生效
+- 预设保存在用户设置（`background.presets`）里，随 Settings Sync 跨机器同步
+- 表单里有未保存的修改时，切换前会提示确认
+
 ## 配置项
 
 <img width="760" src="./images/containers.webp">
@@ -58,6 +79,7 @@
 | 名称                 |   类型    | 默认值 | 描述         |
 | :------------------- | :-------: | :----: | :----------- |
 | `background.enabled` | `Boolean` | `true` | 插件是否启用 |
+| `background.presets` | `Array`  | `[]`   | 保存的预设方案 |
 
 ### Editor 编辑器区域配置
 
@@ -164,7 +186,7 @@ example:
 
 ## 快捷命令
 
-点击状态栏右下角「Background」按钮，可以快速弹出 background 所有命令：
+点击状态栏右下角「Background」按钮，可以快速弹出 background 所有命令，其中「打开配置面板」可以可视化配置所有参数：
 
 <img width="660" src="./images/commands.webp">
 

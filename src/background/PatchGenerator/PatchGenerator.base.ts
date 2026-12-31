@@ -1,4 +1,3 @@
-import { homedir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 
 import fg from 'fast-glob';
@@ -6,6 +5,7 @@ import * as stylis from 'stylis';
 import vscode from 'vscode';
 
 import { _ } from '../../utils';
+import { expandPathVariables } from '../../utils/path';
 
 /**
 images 支持以下格式：
@@ -63,7 +63,7 @@ export class AbsPatchGenerator<T extends { images: string[] }> {
                     return [img];
                 }
                 // ------ local ------
-                img = this.expandPathVariables(img);
+                img = expandPathVariables(img);
                 // 文件，模糊判断。`.xxx`
                 if (/\.[^\\/]+$/.test(img)) {
                     return this.normalizeImageUrls([img]);
@@ -99,27 +99,6 @@ export class AbsPatchGenerator<T extends { images: string[] }> {
                 return '';
             }
         });
-    }
-
-    /**
-     * 展开路径中的 `~`（用户目录）和环境变量（`${ENV}`、`$ENV`）
-     */
-    private expandPathVariables(imagePath: string): string {
-        // 展开 ~ 为用户目录
-        if (imagePath.startsWith('~/')) {
-            imagePath = homedir() + imagePath.slice(1);
-        }
-
-        // 展开 ${ENV}
-        imagePath = imagePath.replace(/\$\{(\w+)\}/g, (match, name) => {
-            return process.env[name] !== undefined ? process.env[name] : match;
-        });
-        // 展开 $ENV
-        imagePath = imagePath.replace(/\$(\w+)/g, (match, name) => {
-            return process.env[name] !== undefined ? process.env[name] : match;
-        });
-
-        return imagePath;
     }
 
     /**
